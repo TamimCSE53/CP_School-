@@ -1,0 +1,245 @@
+/* ==========================================================================
+   CP School — Authentication Pages (PHP & Static)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.auth-body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-image:
+        linear-gradient(135deg, rgba(9, 13, 22, 0.86) 0%, rgba(17, 24, 39, 0.82) 100%),
+        url("../images/auth/auth-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    color: #f1f5f9;
+}
+
+.auth-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-card {
+    width: min(100%, 430px);
+    padding: 2rem;
+    background-color: rgba(17, 24, 39, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.auth-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+    color: #94a3b8;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-back:hover {
+    color: #ff7200;
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.cp-logo-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff7200 0%, #ea580c 100%);
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.cp-logo-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.cp-logo-text span {
+    color: #ff7200;
+}
+
+.auth-card h1 {
+    margin: 0 0 0.35rem;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.auth-subtitle {
+    margin: 0 0 1.4rem;
+    text-align: center;
+    font-size: 0.88rem;
+    color: #94a3b8;
+}
+
+.auth-alert {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.15rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.auth-alert p {
+    margin: 0;
+}
+
+.auth-alert--error {
+    background-color: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: #fecaca;
+}
+
+.auth-alert--success {
+    background-color: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #a7f3d0;
+}
+
+.auth-field {
+    margin-bottom: 1rem;
+}
+
+.auth-field label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.auth-field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    border-radius: 8px;
+    background-color: rgba(9, 13, 22, 0.75);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.92rem;
+}
+
+.auth-field input::placeholder {
+    color: #64748b;
+}
+
+.auth-field input:focus {
+    border-color: #ff7200;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 114, 0, 0.22);
+}
+
+.auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.84rem;
+}
+
+.remember-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.remember-check input {
+    accent-color: #ff7200;
+}
+
+.auth-options a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-options a:hover {
+    text-decoration: underline;
+}
+
+.auth-submit-btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff7200 0%, #ea580c 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 114, 0, 0.3);
+    transition: transform 180ms ease, filter 180ms ease;
+}
+
+.auth-submit-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.auth-switch {
+    margin: 1.25rem 0 0;
+    text-align: center;
+    font-size: 0.88rem;
+    color: #94a3b8;
+}
+
+.auth-switch a {
+    color: #ff7200;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+.auth-card a:focus-visible,
+.auth-card button:focus-visible,
+.auth-card input:focus-visible {
+    outline: 3px solid #ff7200;
+    outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+    .auth-card {
+        padding: 1.4rem;
+    }
+}

@@ -1,0 +1,18 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Environment & local logs
+.env
+*.log
+error.log
+debug.log
+
+# Dependencies & build output
+vendor/
+node_modules/
+dist/
+.vercel/

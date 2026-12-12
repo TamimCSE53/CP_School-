@@ -1,0 +1,268 @@
+/* ==========================================================================
+   CP School — Topic Pages (C, C++, Number Theory, Graph, Tree, DP)
+   ========================================================================== */
+
+.topic-page {
+    padding: clamp(1.5rem, 4vw, 2.75rem) 0 clamp(3rem, 6vw, 4.5rem);
+    background-image:
+        linear-gradient(180deg, rgba(9, 13, 22, 0.93) 0%, rgba(9, 13, 22, 0.97) 100%),
+        url("../images/topics/topic-bg.jpg");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+.topic-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--cp-text-muted);
+}
+
+.topic-breadcrumb a {
+    color: var(--cp-cyan);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.topic-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* Topic Hero Card */
+.topic-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background-color: rgba(17, 24, 39, 0.9);
+    border: 1px solid var(--cp-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    margin-bottom: 2.25rem;
+}
+
+.topic-hero__media {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--cp-border);
+    background-color: #060910;
+}
+
+.topic-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.topic-badge {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 114, 0, 0.14);
+    border: 1px solid rgba(255, 114, 0, 0.35);
+    color: #fdba74;
+    font-family: var(--cp-font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.topic-hero__content h1 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    font-weight: 700;
+    color: var(--cp-accent);
+}
+
+.topic-hero__content p {
+    margin: 0 0 0.85rem;
+    color: #cbd5e1;
+    font-size: 0.94rem;
+    max-width: 70ch;
+}
+
+.topic-hero__content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Curriculum / Lessons Section */
+.curriculum-block {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background-color: rgba(17, 24, 39, 0.92);
+    border: 1px solid var(--cp-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+.curriculum-block__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--cp-border);
+    margin-bottom: 1.5rem;
+}
+
+.curriculum-block__header h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.source-note {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--cp-text-muted);
+}
+
+.lesson-filter {
+    min-width: 240px;
+    min-height: 42px;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--cp-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--cp-bg);
+    color: #ffffff;
+    font-size: 0.88rem;
+}
+
+.lesson-filter::placeholder {
+    color: var(--cp-text-muted);
+}
+
+.lesson-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.lesson-section h3 {
+    margin: 0 0 0.85rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--cp-cyan);
+}
+
+.lesson-list {
+    margin: 0;
+    padding-left: 1.35rem;
+    display: grid;
+    gap: 0.55rem;
+}
+
+.lesson-list--columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 2rem;
+}
+
+.lesson-list li {
+    color: var(--cp-text-muted);
+    font-size: 0.92rem;
+}
+
+.lesson-list li[hidden] {
+    display: none;
+}
+
+.lesson-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.2rem 0;
+}
+
+.lesson-list a:hover {
+    color: var(--cp-accent);
+    text-decoration: underline;
+}
+
+.lesson-list a i {
+    font-size: 0.72rem;
+    opacity: 0.7;
+}
+
+/* Prev / Next Topic Pager */
+.topic-pager {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.pager-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.55rem 1.25rem;
+    border: 1px solid var(--cp-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--cp-surface);
+    color: #e2e8f0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pager-btn:hover {
+    border-color: var(--cp-accent);
+    color: var(--cp-accent);
+}
+
+.pager-btn--next {
+    background: linear-gradient(135deg, var(--cp-accent) 0%, #ea580c 100%);
+    border-color: transparent;
+    color: #ffffff;
+}
+
+.pager-btn--next:hover {
+    color: #ffffff;
+    filter: brightness(1.08);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+    .topic-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-two-col,
+    .lesson-list--columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .topic-page {
+        background-attachment: scroll;
+    }
+
+    .lesson-filter {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .topic-pager {
+        flex-direction: column;
+    }
+
+    .pager-btn {
+        justify-content: center;
+    }
+}

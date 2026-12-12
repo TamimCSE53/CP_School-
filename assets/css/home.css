@@ -1,0 +1,336 @@
+/* ==========================================================================
+   CP School — Home Page (Hero Carousel, Search Results & Curriculum Grid)
+   ========================================================================== */
+
+.hero-carousel-section {
+    position: relative;
+    background-color: #060910;
+}
+
+.hero-slide {
+    height: clamp(420px, 68vh, 640px);
+}
+
+.hero-slide__img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    filter: brightness(0.38);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, rgba(9, 13, 22, 0.88) 0%, rgba(9, 13, 22, 0.58) 60%, rgba(9, 13, 22, 0.35) 100%);
+    pointer-events: none;
+}
+
+.hero-overlay__content {
+    pointer-events: auto;
+    max-width: 680px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 114, 0, 0.16);
+    border: 1px solid rgba(255, 114, 0, 0.4);
+    color: #fdba74;
+    font-family: var(--cp-font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.hero-overlay__content h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 4.8vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.hero-overlay__content h1 span {
+    color: var(--cp-accent);
+}
+
+.hero-overlay__content p {
+    margin: 0 0 1.75rem;
+    font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+    color: #cbd5e1;
+    max-width: 580px;
+}
+
+.hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.btn-cp-primary,
+.btn-cp-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0.65rem 1.45rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-cp-primary {
+    background: linear-gradient(135deg, var(--cp-accent) 0%, #ea580c 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(255, 114, 0, 0.35);
+}
+
+.btn-cp-primary:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.btn-cp-ghost {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    backdrop-filter: blur(8px);
+}
+
+.btn-cp-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    z-index: 3;
+    width: 48px;
+}
+
+.carousel-indicators {
+    z-index: 3;
+}
+
+/* ==========================================================================
+   Search Results Banner
+   ========================================================================== */
+
+.search-results-section {
+    padding-top: 2.25rem;
+}
+
+.search-results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.search-results-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cp-cyan);
+}
+
+.btn-clear-search {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--cp-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--cp-surface);
+    color: #e2e8f0;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.search-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.search-result-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-md);
+    background-color: var(--cp-surface);
+    border: 1px solid var(--cp-border);
+    text-decoration: none;
+    color: var(--cp-text);
+}
+
+.search-result-card:hover {
+    border-color: var(--cp-accent);
+    transform: translateY(-2px);
+}
+
+.search-result-card span {
+    font-family: var(--cp-font-mono);
+    font-size: 0.75rem;
+    color: var(--cp-accent);
+}
+
+.search-result-card strong {
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Curriculum Topics Grid
+   ========================================================================== */
+
+.curriculum-section {
+    padding: clamp(2.75rem, 6vw, 4.5rem) 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 2.5rem;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font-family: var(--cp-font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cp-accent);
+    letter-spacing: 0.08em;
+}
+
+.section-heading h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--cp-text-muted);
+}
+
+.topics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.topic-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cp-surface);
+    border: 1px solid var(--cp-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--cp-text);
+    box-shadow: var(--shadow-card);
+}
+
+.topic-card:hover {
+    border-color: var(--cp-accent);
+    transform: translateY(-5px);
+}
+
+.topic-card__thumb {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: #060910;
+}
+
+.topic-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 280ms ease;
+}
+
+.topic-card:hover .topic-card__thumb img {
+    transform: scale(1.04);
+}
+
+.topic-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.35rem;
+}
+
+.topic-tag {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font-family: var(--cp-font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--cp-cyan);
+}
+
+.topic-card__body h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.topic-card__body p {
+    margin: 0 0 1.15rem;
+    font-size: 0.9rem;
+    color: var(--cp-text-muted);
+    flex: 1;
+}
+
+.topic-meta {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--cp-border);
+    font-family: var(--cp-font-mono);
+    font-size: 0.78rem;
+    color: var(--cp-accent);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+    .topics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-slide {
+        height: 460px;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(180deg, rgba(9, 13, 22, 0.72) 0%, rgba(9, 13, 22, 0.9) 100%);
+    }
+
+    .hero-overlay__content {
+        padding: 0 1.25rem;
+        text-align: center;
+    }
+
+    .hero-cta {
+        justify-content: center;
+    }
+
+    .topics-grid {
+        grid-template-columns: 1fr;
+    }
+}

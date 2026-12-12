@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-base="..">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn Graph Theory algorithms including DFS, BFS, Dijkstra, MST, LCA, and Max-Flow at CP School.">
+    <title>Graph Theory — CP School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/topic.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script defer src="../assets/js/main.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand cp-brand" href="../index.html" aria-label="CP School Home">
+                    <span class="cp-logo-mark">&lt;/&gt;</span>
+                    <span class="cp-logo-text">CP <span>School</span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="c.html">C</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cpp.html">C++</a></li>
+                        <li class="nav-item"><a class="nav-link" href="number-theory.html">Number Theory</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="graph.html">Graph</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tree.html">Tree</a></li>
+                        <li class="nav-item"><a class="nav-link" href="dp.html">DP</a></li>
+                    </ul>
+                    <div class="nav-tools">
+                        <div class="nav-auth">
+                            <a class="btn-outline-cp" href="login.html">Log In</a>
+                            <a class="btn-solid-cp" href="signup.html">Sign Up</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="topic-page">
+        <div class="container">
+            <nav class="topic-breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a>
+                <span aria-hidden="true">/</span>
+                <span>Graph Theory</span>
+            </nav>
+
+            <section class="topic-hero">
+                <div class="topic-hero__media">
+                    <img src="../assets/images/topics/graph.png" alt="Graph Data Structure">
+                </div>
+                <div class="topic-hero__content">
+                    <span class="topic-badge">Track 04 · Networks &amp; Traversals</span>
+                    <h1>Graph Theory</h1>
+                    <p>Graphs are a fundamental data structure consisting of vertices and edges that model real-world networks—from social connections and routing maps to dependency chains.</p>
+                    <p>Represented via adjacency lists or matrices, graphs unlock classic competitive algorithms including DFS, BFS, shortest paths (Dijkstra, Bellman-Ford), Minimum Spanning Trees, LCA, bridges, and Max-Flow.</p>
+                </div>
+            </section>
+
+            <section class="curriculum-block">
+                <div class="curriculum-block__header">
+                    <div>
+                        <h2>Table of Contents</h2>
+                        <p class="source-note">Source: YouTube &ldquo;CodeNCode&rdquo; Graph Theory Playlists</p>
+                    </div>
+                    <input type="search" class="lesson-filter" id="lesson-filter" placeholder="Filter lessons (e.g. DFS, Dijkstra)..." aria-label="Filter Graph lessons">
+                </div>
+
+                <div class="lesson-two-col">
+                    <div class="lesson-section">
+                        <h3>Graph Theory Part 1</h3>
+                        <ol class="lesson-list">
+                            <li><a href="https://www.youtube.com/watch?v=s7zE4Nmc2Fg&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Course Overview</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=xdrG6fXNXsI&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=2&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Graph Representation</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=BcdYbEBn0O0&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=3&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Depth First Search (DFS)</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=_TwxOadGvFw&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=4&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Counting Connected Components</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=VekhIYlD8WQ&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=6&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Single Source Shortest Path (on Tree) via DFS</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=1T1Cujq1GW0&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=10&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Bi-Partite Graph Test</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=SKUOVLqcR9s&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=11&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Cycle Detection in Graph Using DFS</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=Tszillh1yXo&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=14&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Finding Diameter of Tree</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=e86gvpBO2Os&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=16&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Calculating Subtree Size Using DFS in O(N)</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=k9r4egeutGA&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=17&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Breadth First Search (BFS)</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=LNc4BqhDsPw&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=22&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Finding Bridges Part 1</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=FATrrAtfuss&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=23&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Finding Bridges Part 2</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=OAu3367Xz6M&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=24&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Articulation Points &amp; Relation with Bridges</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=y8hoABkFbT8&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=25&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Finding Articulation Points</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=qQvylVxCgB4&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=27&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Topological Sorting Introduction</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=eJEpWBieUy4&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=28&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Kahn's Algorithm for Topological Sorting</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=saCcOwDNs-I&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=35&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Kosaraju's Algorithm for SCC Part 1</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=xoByQJPxVUE&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=36&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Kosaraju's Algorithm for SCC Part 2</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=o6N9qwizaTI&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=37&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Tarjan's Algorithm for SCC Part 1</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=lrCVqsH3lVk&list=PL5DyztRVgtRVLwNWS7Rpp4qzVVHJalt22&index=38&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Tarjan's Algorithm for SCC Part 2</a></li>
+                        </ol>
+                    </div>
+
+                    <div class="lesson-section">
+                        <h3>Graph Theory Part 2</h3>
+                        <ol class="lesson-list">
+                            <li><a href="https://www.youtube.com/watch?v=eaD68J3NNdE&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Course Overview</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=8i0mmGPNSeg&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&index=2&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Kruskal's Algorithm for MST</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=lg5c7L-aYLw&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&index=3&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Minimum Spanning Tree (HackerEarth)</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=Ddpd6b1V5bY&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&index=4&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Lowest Common Ancestor (LCA) Part 1</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=k6AQNBwGgbQ&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&index=5&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">LCA Part 2: Binary Lifting</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=VaC6cqY-q_s&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&index=6&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Distance Between 2 Nodes in O(log N)</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=Q-vHzpNfEd0&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&index=7&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Dijkstra's Algorithm</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=EDjTqCWR_x4&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&index=8&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Dijkstra's Algorithm Implementation</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=2rPfY5Dw3Ec&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&index=9&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Max-Flow Introduction</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=GH_6LDljOnw&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&index=10&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Ford-Fulkerson Algorithm for Max-Flow</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=00smZk33KAw&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&index=11&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Edmonds-Karp Algorithm for Max-Flow</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=QOBTx0MpLZE&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&index=12&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Bellman-Ford Algorithm</a></li>
+                            <li><a href="https://www.youtube.com/watch?v=R1KdSgtTPss&list=PL5DyztRVgtRW0Kdd8i1xML7t-ge56XRQR&index=13&ab_channel=CodeNCode" target="_blank" rel="noopener noreferrer">Bellman-Ford: Implementation &amp; Proof</a></li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <nav class="topic-pager" aria-label="Topic navigation">
+                <a href="number-theory.html" class="pager-btn"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Prev: Number Theory</a>
+                <a href="tree.html" class="pager-btn pager-btn--next">Next: Trees &amp; Queries <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </nav>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div class="cp-brand">
+                <span class="cp-logo-mark">&lt;/&gt;</span>
+                <span class="cp-logo-text">CP <span>School</span></span>
+            </div>
+            <nav class="site-footer__links" aria-label="Footer navigation">
+                <a href="c.html">C</a>
+                <a href="cpp.html">C++</a>
+                <a href="number-theory.html">Number Theory</a>
+                <a href="graph.html">Graph</a>
+                <a href="tree.html">Tree</a>
+                <a href="dp.html">DP</a>
+            </nav>
+            <p class="site-footer__copy">&copy; 2026 CP School. Competitive Programming Learning Hub.</p>
+        </div>
+    </footer>
+</body>
+</html>
