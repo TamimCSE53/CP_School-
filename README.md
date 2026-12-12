@@ -47,7 +47,6 @@ CP_School-/
 │       └── topics/                 # Topic banners & thumbnails
 ├── docs/
 │   └── xampp-mail-setup.txt        # Local XAMPP SMTP configuration notes
-├── Dockerfile                      # PHP 8.2 + Apache + mysqli container for cloud PHP hosting
 ├── .editorconfig
 ├── .gitignore
 └── README.md
@@ -78,7 +77,6 @@ Open `http://localhost:3000` in your browser.
 - **Vercel:** Import the GitHub repository, set **Framework Preset** to `Other`, leave Build Command and Output Directory empty, and click **Deploy**. (`index.html` at root is served automatically.)
 - **GitHub Pages:** Repo **Settings → Pages → Deploy from a branch → `main` → `/ (root)`**.
 
-### B. Full-Stack PHP + MySQL Deployment (Railway / Render / InfinityFree)
-- **Render / Railway:** Uses the included `Dockerfile` (`php:8.2-apache` + `mysqli`). Provision a MySQL database (e.g. Railway MySQL / Aiven / FreeSQLDatabase), import `database/userform.sql`, and set environment variables:
-  - `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_PORT`, `MAIL_FROM`
-- **InfinityFree / Shared cPanel Hosting:** Upload all project files to `htdocs/`, import `database/userform.sql` in phpMyAdmin, and update `config/database.php` (or set env vars).
+### B. Full-Stack PHP + MySQL Deployment (XAMPP / InfinityFree / Shared PHP Hosting)
+- **InfinityFree / Shared cPanel PHP Hosting:** Upload all project files to `htdocs/` (or `public_html/`), create a MySQL database in your hosting panel, import `database/userform.sql` via phpMyAdmin, and update credentials in `config/database.php` (or set `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_PORT` environment variables).
+- **XAMPP (Local):** Copy into `htdocs/CP_School-`, import `database/userform.sql`, and open `http://localhost/CP_School-/auth/login.php`.
