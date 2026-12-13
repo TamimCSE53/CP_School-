@@ -314,20 +314,31 @@
 
 @media (max-width: 767.98px) {
     .hero-slide {
-        height: 460px;
+        min-height: 520px;
+        height: auto;
+    }
+
+    .hero-slide__img {
+        min-height: 520px;
     }
 
     .hero-overlay {
-        background: linear-gradient(180deg, rgba(9, 13, 22, 0.72) 0%, rgba(9, 13, 22, 0.9) 100%);
+        padding: 2.5rem 0 3.75rem;
+        background: linear-gradient(180deg, rgba(9, 13, 22, 0.78) 0%, rgba(9, 13, 22, 0.92) 100%);
     }
 
     .hero-overlay__content {
-        padding: 0 1.25rem;
+        padding: 0 1rem;
         text-align: center;
     }
 
     .hero-cta {
         justify-content: center;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+        display: none;
     }
 
     .topics-grid {

@@ -1,88 +1,32 @@
 <?php
-require_once __DIR__ . '/auth/controller.php';
+$basePath = '.';
+$activePage = 'home';
+$showSearch = true;
+$pageCss = 'assets/css/home.css';
+require_once __DIR__ . '/includes/auth-guard.php';
 
-$email = $_SESSION['email'] ?? '';
-$authenticated = !empty($_SESSION['authenticated']);
+$topics = require __DIR__ . '/data/topics.php';
+$pageTitle = $userName . ' | CP School';
 
-if ($email === '' || !$authenticated || !$con) {
-    header('Location: auth/login.php');
-    exit();
+$searchIndex = [];
+foreach ($topics as $t) {
+    foreach ($t['sections'] as $sec) {
+        foreach ($sec['lessons'] as $lesson) {
+            $searchIndex[] = [
+                'topic' => $t['cardTitle'],
+                'title' => $lesson['title'],
+                'section' => $sec['heading'],
+                'url' => 'pages/' . $t['slug'] . '.php',
+            ];
+        }
+    }
 }
-
-$stmt = mysqli_prepare($con, 'SELECT name, status, code FROM usertable WHERE email = ? LIMIT 1');
-mysqli_stmt_bind_param($stmt, 's', $email);
-mysqli_stmt_execute($stmt);
-$res = mysqli_stmt_get_result($stmt);
-$fetchInfo = $res ? mysqli_fetch_assoc($res) : null;
-mysqli_stmt_close($stmt);
-
-if (!$fetchInfo) {
-    header('Location: auth/login.php');
-    exit();
-}
-
-if ($fetchInfo['status'] !== 'verified') {
-    header('Location: auth/user-otp.php');
-    exit();
-}
-
-if ((int) $fetchInfo['code'] !== 0) {
-    header('Location: auth/reset-code.php');
-    exit();
-}
-
-$userName = htmlspecialchars($fetchInfo['name'], ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
 <html lang="en" data-base=".">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $userName; ?> | CP School</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="assets/css/main.css">
-    <link rel="stylesheet" href="assets/css/home.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-    <script defer src="assets/js/main.js"></script>
-</head>
+<?php require __DIR__ . '/includes/head.php'; ?>
 <body>
-    <header class="site-header">
-        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
-            <div class="container">
-                <a class="navbar-brand cp-brand" href="home.php" aria-label="CP School Home">
-                    <span class="cp-logo-mark">&lt;/&gt;</span>
-                    <span class="cp-logo-text">CP <span>School</span></span>
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-                    <i class="fas fa-bars" aria-hidden="true"></i>
-                </button>
-                <div class="collapse navbar-collapse" id="mainNavbar">
-                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-                        <li class="nav-item"><a class="nav-link" href="pages/c.html">C</a></li>
-                        <li class="nav-item"><a class="nav-link" href="pages/cpp.html">C++</a></li>
-                        <li class="nav-item"><a class="nav-link" href="pages/number-theory.html">Number Theory</a></li>
-                        <li class="nav-item"><a class="nav-link" href="pages/graph.html">Graph</a></li>
-                        <li class="nav-item"><a class="nav-link" href="pages/tree.html">Tree</a></li>
-                        <li class="nav-item"><a class="nav-link" href="pages/dp.html">DP</a></li>
-                    </ul>
-                    <div class="nav-tools">
-                        <form class="nav-search" role="search" id="global-search-form">
-                            <input type="search" id="global-search-input" placeholder="Search topic or algorithm..." aria-label="Search topics and algorithms">
-                            <button type="submit" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></button>
-                        </form>
-                        <div class="nav-auth">
-                            <span class="user-pill"><i class="fa-solid fa-user-check" aria-hidden="true"></i> <?php echo $userName; ?></span>
-                            <a class="btn-outline-cp" href="auth/logout.php">Log Out</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </header>
+    <?php require __DIR__ . '/includes/header.php'; ?>
 
     <main>
         <section class="hero-carousel-section">
@@ -107,10 +51,10 @@ $userName = htmlspecialchars($fetchInfo['name'], ENT_QUOTES, 'UTF-8');
                     <div class="container hero-overlay__content">
                         <span class="hero-badge"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Welcome back, <?php echo $userName; ?></span>
                         <h1>CP Learning &amp;<br><span>Algorithm Mastery</span></h1>
-                        <p>CP School, a place of learning and delight, where algorithms and code take flight. Master C, C++, Number Theory, Graphs, Trees, and Dynamic Programming.</p>
+                        <p>CP School, a place of learning and delight, where algorithms and code take flight. Master C, C++ STL, Number Theory, Graph Theory, Trees, and Dynamic Programming.</p>
                         <div class="hero-cta">
                             <a href="#curriculum" class="btn-cp-primary">Explore Curriculum <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                            <a href="pages/cpp.html" class="btn-cp-ghost">Start C++ STL</a>
+                            <a href="pages/cpp.php" class="btn-cp-ghost">Start C++ STL</a>
                         </div>
                     </div>
                 </div>
@@ -140,81 +84,25 @@ $userName = htmlspecialchars($fetchInfo['name'], ENT_QUOTES, 'UTF-8');
                 </div>
 
                 <div class="topics-grid">
-                    <a class="topic-card" href="pages/c.html">
-                        <div class="topic-card__thumb"><img src="assets/images/topics/c-lang.jpg" alt="C Programming" loading="lazy"></div>
-                        <div class="topic-card__body">
-                            <span class="topic-tag">01 · Fundamentals</span>
-                            <h3>C Language</h3>
-                            <p>Procedural syntax, variables, loops, arrays, functions, and strings from scratch.</p>
-                            <span class="topic-meta">5 Lessons · Beginner</span>
-                        </div>
-                    </a>
-                    <a class="topic-card" href="pages/cpp.html">
-                        <div class="topic-card__thumb"><img src="assets/images/topics/cpp-lang.jpg" alt="C++ and STL" loading="lazy"></div>
-                        <div class="topic-card__body">
-                            <span class="topic-tag">02 · STL &amp; Speed</span>
-                            <h3>C++ &amp; STL</h3>
-                            <p>Vectors, sets, maps, priority queues, stacks, and fast competitive templates.</p>
-                            <span class="topic-meta">22 Lessons · Essential</span>
-                        </div>
-                    </a>
-                    <a class="topic-card" href="pages/number-theory.html">
-                        <div class="topic-card__thumb"><img src="assets/images/topics/number-theory.jpg" alt="Number Theory" loading="lazy"></div>
-                        <div class="topic-card__body">
-                            <span class="topic-tag">03 · Math</span>
-                            <h3>Number Theory</h3>
-                            <p>Sieve of Eratosthenes, modular arithmetic, GCD, binary exponentiation, and totients.</p>
-                            <span class="topic-meta">13 Lessons · Intermediate</span>
-                        </div>
-                    </a>
-                    <a class="topic-card" href="pages/graph.html">
-                        <div class="topic-card__thumb"><img src="assets/images/topics/graph.png" alt="Graph Theory" loading="lazy"></div>
-                        <div class="topic-card__body">
-                            <span class="topic-tag">04 · Networks</span>
-                            <h3>Graph Theory</h3>
-                            <p>DFS, BFS, Dijkstra, Bellman-Ford, Kruskal MST, LCA, Bridges, and Max-Flow.</p>
-                            <span class="topic-meta">33 Lessons · Core CP</span>
-                        </div>
-                    </a>
-                    <a class="topic-card" href="pages/tree.html">
-                        <div class="topic-card__thumb"><img src="assets/images/topics/tree.gif" alt="Trees and Range Queries" loading="lazy"></div>
-                        <div class="topic-card__body">
-                            <span class="topic-tag">05 · Data Structures</span>
-                            <h3>Trees &amp; Queries</h3>
-                            <p>Binary Trees, BST, Segment Trees, Fenwick Trees (BIT), and Trie algorithms.</p>
-                            <span class="topic-meta">47 Lessons · Advanced</span>
-                        </div>
-                    </a>
-                    <a class="topic-card" href="pages/dp.html">
-                        <div class="topic-card__thumb"><img src="assets/images/topics/dp.webp" alt="Dynamic Programming" loading="lazy"></div>
-                        <div class="topic-card__body">
-                            <span class="topic-tag">06 · Optimization</span>
-                            <h3>Dynamic Programming</h3>
-                            <p>Knapsack, LIS, LCS, Matrix Chain Multiplication, Kadane, and state transitions.</p>
-                            <span class="topic-meta">19 Lessons · Advanced</span>
-                        </div>
-                    </a>
+                    <?php foreach ($topics as $t): ?>
+                        <a class="topic-card" href="<?php echo e('pages/' . $t['slug'] . '.php'); ?>">
+                            <div class="topic-card__thumb">
+                                <img src="<?php echo e($t['image']); ?>" alt="<?php echo e($t['imageAlt']); ?>" loading="lazy">
+                            </div>
+                            <div class="topic-card__body">
+                                <span class="topic-tag"><?php echo e($t['trackLabel']); ?></span>
+                                <h3><?php echo e($t['cardTitle']); ?></h3>
+                                <p><?php echo e($t['cardSummary']); ?></p>
+                                <span class="topic-meta"><?php echo e($t['meta']); ?></span>
+                            </div>
+                        </a>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container site-footer__inner">
-            <div class="cp-brand">
-                <span class="cp-logo-mark">&lt;/&gt;</span>
-                <span class="cp-logo-text">CP <span>School</span></span>
-            </div>
-            <nav class="site-footer__links" aria-label="Footer navigation">
-                <a href="pages/c.html">C</a>
-                <a href="pages/cpp.html">C++</a>
-                <a href="pages/number-theory.html">Number Theory</a>
-                <a href="pages/graph.html">Graph</a>
-                <a href="pages/tree.html">Tree</a>
-                <a href="pages/dp.html">DP</a>
-            </nav>
-            <p class="site-footer__copy">&copy; 2026 CP School. Competitive Programming Learning Hub.</p>
-        </div>
-    </footer>
+    <script id="curriculum-index" type="application/json"><?php echo json_encode($searchIndex, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+    <?php require __DIR__ . '/includes/footer.php'; ?>
 </body>
 </html>
